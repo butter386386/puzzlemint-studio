@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PuzzleMint Studio — Free Large Print Word Search Generator</title>
+  <meta name="description" content="Create free Large Print Word Search puzzles with instant Answer Keys and PDF downloads." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.5; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.25rem; font-weight: 800; color: #4f46e5; }
+    .logo span { color: #0f172a; }
+    .pro-btn { background: #4f46e5; color: #fff; border: none; padding: 8px 14px; border-radius: 99px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .hero { text-align: center; padding: 28px 16px 14px; max-width: 720px; margin: 0 auto; }
+    .hero h1 { font-size: 1.7rem; font-weight: 800; margin-bottom: 6px; }
+    .hero p { color: #64748b; font-size: 0.95rem; }
+    .ad-slot { max-width: 900px; margin: 14px auto; background: #f1f5f9; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 12px; text-align: center; color: #64748b; font-size: 0.8rem; }
+    .wrap { max-width: 1050px; margin: 16px auto 40px; padding: 0 16px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+    @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; margin-bottom: 12px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-bottom: 8px; }
+    .btn-primary { background: #4f46e5; color: #fff; }
+    .btn-green { background: #10b981; color: #fff; }
+    .btn-light { background: #eef2ff; color: #4f46e5; }
+    .sheet { border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px 12px; text-align: center; background: #fff; }
+    .sheet-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; text-transform: uppercase; }
+    table { margin: 0 auto 14px; border-collapse: collapse; border: 2px solid #0f172a; }
+    td { width: 26px; height: 26px; text-align: center; font-weight: 700; font-size: 0.95rem; }
+    @media (max-width: 480px) { td { width: 21px; height: 21px; font-size: 0.8rem; } }
+    .hi { background: #fde047; border-radius: 3px; }
+    .bank { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 420px; margin: 10px auto 0; font-weight: 600; font-size: 0.88rem; }
+    footer { text-align: center; padding: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 0.85rem; background: #fff; }
+    @media print {
+      header, .hero, .ad-slot, .controls, .top-bar, footer { display: none !important; }
+      .wrap { display: block; margin: 0; padding: 0; }
+      .card, .sheet { border: none; padding: 0; }
+      td { width: 32px !important; height: 32px !important; font-size: 18px !important; }
+      .bank { font-size: 16px !important; max-width: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🧩 <span>PuzzleMint</span> Studio</div>
+    <button class="pro-btn" onclick="alert('Pro Bulk KDP Mode: Connect your Payhip link here!')">⚡ Bulk KDP Pro</button>
+  </header>
+
+  <div class="hero">
+    <h1>Free Large Print Word Search Generator</h1>
+    <p>Create print-ready word search puzzles with instant highlighted answer keys for KDP books, teachers, and family fun.</p>
+  </div>
+
+  <div class="ad-slot">Ad Space — Paste your Google AdSense or Monetag banner code here</div>
+
+  <div class="wrap">
+    <div class="card controls">
+      <h2>1. Puzzle Settings</h2>
+      <label>Puzzle Title</label>
+      <input type="text" id="pTitle" value="1990s Nostalgia Hits" />
+      <label>Grid Size</label>
+      <select id="gSize">
+        <option value="12">12 x 12 (Easy)</option>
+        <option value="15" selected>15 x 15 (Large Print KDP)</option>
+      </select>
+      <label>Words (Comma separated, up to 15 words)</label>
+      <input type="text" id="wInput" value="NIRVANA, BACKSTREET, WALKMAN, CASSETTE, TAMAGOTCHI, POKEMON, GAMEBOY, SEGA, FRIENDS, SEINFELD, MIXTAPE, POLAROID, FURBY, BLOCKBUSTER, DIALUP" />
+      <button class="btn btn-primary" onclick="makePuzzle()">🔄 Generate New Puzzle</button>
+      <button class="btn btn-green" onclick="window.print()">📄 Save / Print as PDF</button>
+    </div>
+
+    <div class="card">
+      <div class="top-bar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0;">2. Live Preview</h2>
+        <button class="btn-light" style="padding:6px 12px; border:none; border-radius:6px; font-weight:700; cursor:pointer;" id="ansToggle" onclick="flipAns()">👁️ Show Answer Key</button>
+      </div>
+      <div class="sheet">
+        <div class="sheet-title" id="outTitle">1990s NOSTALGIA HITS</div>
+        <table id="grid"></table>
+        <div style="font-size:0.8rem; font-weight:700; color:#64748b;">FIND THESE WORDS</div>
+        <div class="bank" id="bank"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-slot">Bottom Ad Space — Google AdSense / Monetag</div>
+  <footer>© 2026 PuzzleMint Studio — Free Online Puzzle Maker</footer>
+
+  <script>
+    let ansSet = new Set();
+    let showAns = false;
+
+    function flipAns() {
+      showAns = !showAns;
+      document.getElementById("ansToggle").textContent = showAns ? "🙈 Hide Answer Key" : "👁️ Show Answer Key";
+      document.querySelectorAll("#grid td").forEach(td => {
+        td.classList.toggle("hi", showAns && ansSet.has(td.dataset.k));
+      });
+    }
+
+    function makePuzzle() {
+      const title = document.getElementById("pTitle").value.trim() || "WORD SEARCH";
+      const size = parseInt(document.getElementById("gSize").value, 10);
+      const words = document.getElementById("wInput").value
+        .split(",")
+        .map(w => w.replace(/[^a-zA-Z]/g, "").toUpperCase())
+        .filter(w => w.length >= 2 && w.length <= size)
+        .slice(0, 15);
+
+      document.getElementById("outTitle").textContent = title;
+      ansSet.clear();
+
+      const grid = Array.from({ length: size }, () => Array(size).fill(""));
+      const dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+      const placed = [];
+
+      words.forEach(word => {
+        for (let t = 0; t < 150; t++) {
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const r0 = Math.floor(Math.random() * size);
+          const c0 = Math.floor(Math.random() * size);
+          const r1 = r0 + dr * (word.length - 1);
+          const c1 = c0 + dc * (word.length - 1);
+          if (r1 < 0 || r1 >= size || c1 < 0 || c1 >= size) continue;
+
+          let ok = true;
+          for (let i = 0; i < word.length; i++) {
+            const ch = grid[r0 + dr * i][c0 + dc * i];
+            if (ch !== "" && ch !== word[i]) { ok = false; break; }
+          }
+          if (ok) {
+            for (let i = 0; i < word.length; i++) {
+              const r = r0 + dr * i, c = c0 + dc * i;
+              grid[r][c] = word[i];
+              ansSet.add(r + "-" + c);
+            }
+            placed.push(word);
+            break;
+          }
+        }
+      });
+
+      const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const tbl = document.getElementById("grid");
+      tbl.innerHTML = "";
+      for (let r = 0; r < size; r++) {
+        const tr = document.createElement("tr");
+        for (let c = 0; c < size; c++) {
+          if (!grid[r][c]) grid[r][c] = abc[Math.floor(Math.random() * 26)];
+          const td = document.createElement("td");
+          td.textContent = grid[r][c];
+          td.dataset.k = r + "-" + c;
+          if (showAns && ansSet.has(td.dataset.k)) td.classList.add("hi");
+          tr.appendChild(td);
+        }
+        tbl.appendChild(tr);
+      }
+      document.getElementById("bank").innerHTML = placed.map(w => "<div>" + w + "</div>").join("");
+    }
+
+    makePuzzle();
+  </script>
+</body>
+</html>
